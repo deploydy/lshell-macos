@@ -148,6 +148,11 @@ sync_configs() {
     while IFS= read -r -d '' src; do
         rel="${src#"$REPO_DIR"/}"
         dst="$CONFIG_DIR/$rel"
+        # a directory sits where the repo has a file: leave it alone
+        if [ -d "$dst" ] && [ ! -L "$dst" ]; then
+            echo "skip (target is a directory): $rel"
+            continue
+        fi
         mkdir -p "$(dirname "$dst")"
 
         if [ -e "$dst" ]; then
@@ -293,10 +298,15 @@ do_uninstall() {
         local rel
         while IFS= read -r rel; do
             [ -n "$rel" ] || continue
-            rm -f -- "$CONFIG_DIR/$rel"
+            # never delete whole directories, only the files we copied
+            if [ -d "$CONFIG_DIR/$rel" ] && [ ! -L "$CONFIG_DIR/$rel" ]; then
+                echo "skip directory entry: $rel"
+                continue
+            fi
+            rm -f -- "$CONFIG_DIR/$rel" || true
             if [ -e "$BACKUP_DIR/$rel" ]; then
                 mkdir -p "$(dirname "$CONFIG_DIR/$rel")"
-                cp -a "$BACKUP_DIR/$rel" "$CONFIG_DIR/$rel"
+                cp -a "$BACKUP_DIR/$rel" "$CONFIG_DIR/$rel" || true
             else
                 rmdir -p --ignore-fail-on-non-empty "$(dirname "$CONFIG_DIR/$rel")" 2>/dev/null || true
             fi

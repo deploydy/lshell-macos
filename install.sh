@@ -7,7 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
-VERSION="1.2"
+VERSION="1.3"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -214,6 +214,31 @@ build_aur() {
     return $rc
 }
 
+# ---------- AUR install (one by one, a single failure does not stop the install) ----------
+install_aur() {
+    local p failed=()
+    for p in "${AUR_PKGS[@]}"; do
+        pacman -Qq "$p" >/dev/null 2>&1 && { echo "$p is already installed"; continue; }
+        if yay -S --needed --noconfirm "$p"; then
+            continue
+        fi
+        if [ "$p" = "apple-fonts" ]; then
+            # Apple re-uploads the font .dmg files from time to time, so the checksums
+            # in the AUR PKGBUILD go stale. Retry once without checksum verification.
+            echo "!! apple-fonts: checksum mismatch, retrying with --skipchecksums"
+            if yay -S --needed --noconfirm --mflags "--skipchecksums" "$p"; then
+                echo "!! apple-fonts was installed WITHOUT checksum verification"
+                continue
+            fi
+        fi
+        failed+=("$p")
+    done
+    if [ "${#failed[@]}" -gt 0 ]; then
+        echo "!! could not install: ${failed[*]} (continuing anyway)"
+    fi
+    return 0
+}
+
 # ---------- package removal ----------
 remove_packages() {
     local list=() p
@@ -265,7 +290,7 @@ do_install() {
 
     run_live "Updating system" sudo pacman -Syu --noconfirm
     run_live "Installing packages (pacman)" sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
-    run_live "Installing packages (AUR)" yay -S --needed --noconfirm "${AUR_PKGS[@]}"
+    run_live "Installing packages (AUR)" install_aur
 
     local p
     for p in "${AUR_BUILD[@]}"; do

@@ -7,6 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
+VERSION="1.1"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -65,7 +66,7 @@ logo() {
         printf '   \033[38;5;%dm%s%s\n' "${grad[$i]}" "${lines[$i]}" "$R"
     done
     echo
-    printf '   %s✦  L I Q U I D   S H E L L  ✦%s   %sSwayFX desktop · by Deploydy%s\n' "$PRP$B" "$R" "$GRY" "$R"
+    printf '   %s✦  L I Q U I D   S H E L L  ✦%s   %sSwayFX desktop · by Deploydy · v%s%s\n' "$PRP$B" "$R" "$GRY" "$VERSION" "$R"
     printf '   %st.me/deploydy_eng · github.com/deploydy%s\n' "$D$GRY" "$R"
     echo
 }
@@ -86,7 +87,7 @@ run_step() {
     local msg="$1"; shift
     local frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
     local i=0 rc=0
-    printf '\n### %s\n' "$msg" >> "$LOG"
+    printf '\n### [%s] v%s: %s\n' "$(date '+%F %T')" "$VERSION" "$msg" >> "$LOG"
     "$@" >> "$LOG" 2>&1 &
     local pid=$!
     printf '%s' "$HIDE"
@@ -311,6 +312,7 @@ do_uninstall() {
                 rmdir -p --ignore-fail-on-non-empty "$(dirname "$CONFIG_DIR/$rel")" 2>/dev/null || true
             fi
         done < "$MANIFEST"
+        return 0
     }
     run_step "Removing configs and restoring backup" _remove_configs
 

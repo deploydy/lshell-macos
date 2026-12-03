@@ -7,7 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
-VERSION="1.5"
+VERSION="1.6"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -178,6 +178,7 @@ sync_configs() {
                 -path "$REPO_DIR/.git" -prune -o \
                 -path "$REPO_DIR/.github" -prune -o \
                 -type f ! -iname 'README*' ! -iname 'LICENSE*' ! -name '.gitignore' \
+                ! -name 'install.sh' ! -name 'lshell.sh' \
                 -print0)
     sort -u -o "$MANIFEST" "$MANIFEST"
 }

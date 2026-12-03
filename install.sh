@@ -7,7 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
-VERSION="1.4"
+VERSION="1.5"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -235,6 +235,18 @@ install_aur() {
             if yay -S --needed --noconfirm --mflags "--skipchecksums" "$p"; then
                 echo "!! apple-fonts was installed WITHOUT checksum verification"
                 continue
+            fi
+            # New 7-Zip versions warn about trailing data in Apple's .pkg (exit code 1),
+            # and the PKGBUILD's prepare() treats that warning as a failure.
+            # Tolerate exit code 1 (warning) from 7z calls and build again.
+            echo "!! apple-fonts: build failed, retrying with 7-Zip warnings tolerated"
+            local d="$HOME/.cache/yay/apple-fonts"
+            if [ -f "$d/PKGBUILD" ]; then
+                sed -i -E '/^[[:space:]]*7z[a-z]*[[:space:]]/{/\\$/!{/\|\|/!s/$/ || [ $? -eq 1 ]/}}' "$d/PKGBUILD"
+                if ( cd "$d" && makepkg -si --noconfirm --needed --skipchecksums ); then
+                    echo "!! apple-fonts was installed WITHOUT checksum verification"
+                    continue
+                fi
             fi
         fi
         failed+=("$p")

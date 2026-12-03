@@ -1,0 +1,127 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 24,
+  "spacing": 0,
+  "margin": "0",
+  "modules-left": [
+    "custom/apple",
+    "sway/workspaces",
+    "wlr/taskbar"
+  ],
+  "modules-right": [
+    "group/pill",
+    "pulseaudio",
+    "battery",
+    "network",
+    "custom/search",
+    "custom/controlcenter",
+    "clock"
+  ],
+  "custom/apple": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "python3 ~/.config/waybar/applemenu.py"
+  },
+  "sway/workspaces": {
+    "format": "{name}",
+    "all-outputs": false,
+    "disable-scroll": false,
+    "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+  },
+  "wlr/taskbar": {
+    "format": "{name}",
+    "icon-size": 1,
+    "on-click": "activate",
+    "tooltip": false
+  },
+  "group/pill": {
+    "orientation": "inherit",
+    "modules": ["group/tray-drawer", "sway/language"]
+  },
+  "group/tray-drawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 250,
+      "transition-left-to-right": false,
+      "click-to-reveal": false
+    },
+    "modules": ["custom/chevron", "custom/logout", "tray"]
+  },
+  "custom/logout": {
+    "format": "<span rise='900'>\uf2f5</span>",
+    "tooltip": false,
+    "on-click": "python3 ~/.config/waybar/applemenu.py"
+  },
+  "tray": {
+    "icon-size": 14,
+    "spacing": 10
+  },
+  "custom/chevron": {
+    "format": "<span rise='900'>\uf104</span>",
+    "tooltip": false,
+    "on-click": "python3 ~/.config/waybar/applemenu.py"
+  },
+  "sway/language": {
+    "format": "<span rise='900'>{short}</span>",
+    "tooltip": false,
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+  },
+  "pulseaudio": {
+    "format": "<span rise='900'>{icon}</span>  {volume}%",
+    "format-muted": "<span rise='900'>\uf6a9</span>  0%",
+    "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
+    "tooltip": false,
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+  "battery": {
+    "states": { "warning": 20, "critical": 10 },
+    "format": "<span rise='900'>{icon}</span>  {capacity}%",
+    "format-charging": "<span rise='900'>\uf0e7</span>  {capacity}%",
+    "format-plugged": "<span rise='900'>\uf1e6</span>  {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "tooltip": false
+  },
+  "network": {
+    "format": " ",
+    "format-wifi": " ",
+    "format-ethernet": " ",
+    "format-linked": " ",
+    "format-disconnected": " ",
+    "format-disabled": " ",
+    "tooltip": false,
+    "on-click": "kitty --class='python_popup' python3 ~/.config/wifi.py"
+  },
+  "custom/search": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+  "custom/controlcenter": {
+    "format": " ",
+    "tooltip": false,
+    "on-click": "python3 ~/.config/waybar/controlcenter.py"
+  },
+  "clock": {
+    "timezones": [
+      "Europe/Kiev",
+      "Asia/Tokyo",
+      "Europe/Kyiv",
+      "Europe/London",
+      "America/New_York",
+      "America/Los_Angeles",
+      "Asia/Dubai"
+    ],
+    "locale": "C",
+    "format": "{:%a %b %e  %H:%M}",
+    "tooltip": false,
+    "actions": {
+      "on-click": "tz_up",
+      "on-click-right": "tz_down",
+      "on-scroll-up": "tz_up",
+      "on-scroll-down": "tz_down"
+    }
+  }
+}

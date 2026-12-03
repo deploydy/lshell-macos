@@ -7,7 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
-VERSION="1.1"
+VERSION="1.2"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -214,6 +214,47 @@ build_aur() {
     return $rc
 }
 
+# ---------- package removal ----------
+remove_packages() {
+    local list=() p
+    if [ -s "$NEWPKGS" ]; then
+        # packages that this script installed (were not on the system before)
+        mapfile -t list < "$NEWPKGS"
+    else
+        # install was done without this script: fall back to the LSHELL-specific set
+        list=("${AUR_BUILD[@]}" "${AUR_PKGS[@]}" autotiling rofi-emoji nwg-displays)
+    fi
+
+    start_sudo
+
+    _remove_pkgs() {
+        local pass p progress left=()
+        # swayfx must go before scenefx0.5, so repeat until nothing more can be removed
+        left=("$@")
+        for pass in 1 2 3 4; do
+            progress=0; local next=()
+            for p in "${left[@]}"; do
+                pacman -Qq "$p" >/dev/null 2>&1 || continue
+                if sudo pacman -Rns --noconfirm "$p"; then
+                    progress=1
+                else
+                    next+=("$p")
+                fi
+            done
+            left=("${next[@]}")
+            [ "${#left[@]}" -eq 0 ] && break
+            [ "$progress" -eq 0 ] && break
+        done
+        for p in "${left[@]}"; do echo "kept (required by other packages): $p"; done
+        return 0
+    }
+
+    # reverse order: packages installed last are removed first
+    local rev=() i
+    for ((i=${#list[@]}-1; i>=0; i--)); do rev+=("${list[$i]}"); done
+    run_live "Removing packages" _remove_pkgs "${rev[@]}"
+}
+
 # ---------- actions ----------
 do_install() {
     section "Installing LSHELL"
@@ -315,6 +356,8 @@ do_uninstall() {
         return 0
     }
     run_step "Removing configs and restoring backup" _remove_configs
+
+    remove_packages
 
     rm -rf "$STATE_DIR"
     ok "Support files removed"

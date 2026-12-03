@@ -7,7 +7,7 @@
 set -Eeuo pipefail
 
 # ---------- config ----------
-VERSION="1.3"
+VERSION="1.4"
 REPO_URL="https://github.com/deploydy/lshell-macos"
 STATE_DIR="$HOME/.local/share/lshell"
 REPO_DIR="$STATE_DIR/repo"
@@ -223,6 +223,12 @@ install_aur() {
             continue
         fi
         if [ "$p" = "apple-fonts" ]; then
+            # cached .dmg files may be broken or partial: drop the cache and try a clean download
+            echo "!! apple-fonts: clearing yay cache and retrying a clean download"
+            rm -rf "$HOME/.cache/yay/apple-fonts"
+            if yay -S --needed --noconfirm "$p"; then
+                continue
+            fi
             # Apple re-uploads the font .dmg files from time to time, so the checksums
             # in the AUR PKGBUILD go stale. Retry once without checksum verification.
             echo "!! apple-fonts: checksum mismatch, retrying with --skipchecksums"

@@ -15,17 +15,15 @@ bindgesture swipe:3:right workspace prev
 bindgesture swipe:3:left workspace next
 bindgesture swipe:4:down exec rofi -show window
 
-# Keybinds
 bindsym $mod+Return exec $term
 bindsym $mod+n exec dolphin
 bindsym $mod+q kill
-bindsym $mod+d exec rofi -show drun
+bindsym $mod+d exec python3 $HOME/.config/spotlight.py
 bindsym $mod+b exec firefox
 bindsym $mod+w exec waypaper
-bindsym $mod+period exec rofi -show emoji
 bindsym $mod+Shift+e exec wlogout --protocol layer-shell --layout /etc/wlogout/layout --css ~/.config/wlogout/style.css
 bindsym $mod+space floating toggle; resize set width 650 px height 450 px; move position center
-bindsym $mod+s exec kitty python3 $HOME/.config/lshell.py
+bindsym $mod+s exec python3 $HOME/.config/lshell.py
 bindsym $mod+p exec swaync-client -t -sw
 bindsym $mod+h exec kitty python3 $HOME/.config/netscan.py
 bindsym $mod+m exec kitty python3 $HOME/.config/passwords.py
@@ -114,13 +112,11 @@ bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
 bindsym XF86AudioNext exec --no-startup-id playerctl next
 bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 
-exec_always autotiling
 
 gaps top 2
 gaps inner 3
 gaps outer 1
 
-# for_window [class=".*"] border none
 
 include /etc/sway/config.d/*
 
@@ -176,3 +172,9 @@ layer_effects "swaync-notification-window" blur enable; blur_ignore_transparent 
 
 for_window [app_id="python_popup"] floating enable, resize set 800 500, move position center
 layer_effects "controlcenter" "blur enable; blur_ignore_transparent enable; corner_radius 20; shadows enable"
+
+animation_duration_ms 250
+
+exec_always autotiling
+
+for_window [title="^lshell$"] corner_radius 16

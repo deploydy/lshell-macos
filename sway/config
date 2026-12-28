@@ -27,7 +27,6 @@ bindsym $mod+s exec python3 $HOME/.config/lshell.py
 exec_always --no-startup-id pkill swayrd; swayrd
 bindsym Mod1+Tab exec swayr switch-to-urgent-or-lru-window
 bindsym --release Alt_L exec swayr nop
-bindsym $mod+Tab exec rofi -show window
 
 exec_always wl-paste --type text --watch cliphist store
 exec_always wl-paste --type image --watch cliphist store
@@ -159,7 +158,6 @@ for_window [app_id="aboutpc"] floating enable, border none, blur enable, corner_
 titlebar_border_thickness 0
 titlebar_padding 0
 
-for_window [app_id="python_popup"] floating enable, resize set 800 500, move position center
 layer_effects "controlcenter" "blur enable; blur_ignore_transparent enable; corner_radius 20; shadows enable"
 
 animation_duration_ms 250

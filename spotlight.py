@@ -43,7 +43,7 @@ window { background: transparent; }
 .round:hover { background: shade({glass}, 1.35); }
 entry { background: transparent; border: none; box-shadow: none; color: {text}; caret-color: {text}; font-size: 18px; }
 .results { border-radius: 22px; padding: 8px; }
-list { background: transparent; }
+scrolledwindow, viewport, list, row { background-color: transparent; background-image: none; }
 row { border-radius: 12px; padding: 7px 10px; transition: all 160ms ease; }
 row label { color: {text}; }
 row:selected { background: {accent}; }

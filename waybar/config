@@ -92,7 +92,7 @@
     "format-disconnected": " ",
     "format-disabled": " ",
     "tooltip": false,
-    "on-click": "kitty --class='python_popup' python3 ~/.config/wifi.py"
+    "on-click": "python3 ~/.config/lshell.py --page wifi"
   },
   "custom/search": {
     "format": " ",

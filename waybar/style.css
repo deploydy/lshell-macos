@@ -1,0 +1,280 @@
+@define-color fg #ffffff;
+@define-color fg-dim rgba(255, 255, 255, 0.55);
+@define-color hover rgba(255, 255, 255, 0.18);
+@define-color hover-border rgba(255, 255, 255, 0.26);
+
+* {
+  font-family: "SF Pro Text", "SF Pro Display", "Inter", "Noto Sans", "Font Awesome 6 Free", "Symbols Nerd Font", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background-color: rgba(0, 0, 0, 0.00);
+  color: @fg;
+}
+
+#custom-apple,
+#custom-chevron,
+#custom-logout,
+#language,
+#tray,
+#pulseaudio,
+#battery,
+#network,
+#custom-search,
+#custom-controlcenter,
+#clock {
+  padding: 0 8px;
+  margin: 2px 1px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background-color: transparent;
+  color: @fg;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+#custom-apple,
+#network,
+#custom-search,
+#custom-controlcenter {
+  min-width: 16px;
+  padding: 0 10px;
+  background-repeat: no-repeat;
+}
+#custom-apple {
+  min-width: 15px;
+  background-image: url("apple-white.svg");
+  background-position: center 1px;
+  background-size: 11px 13px;
+}
+#network {
+  min-width: 17px;
+  background-image: url("wifi.svg");
+  background-position: center 0;
+  background-size: 17px 17px;
+}
+#network.ethernet {
+  background-image: url("ethernet.svg");
+  background-position: center 1px;
+  background-size: 16px 16px;
+}
+#custom-search {
+  background-image: url("search.png");
+  background-position: center 1px;
+  background-size: 16px 16px;
+}
+#custom-controlcenter {
+  min-width: 14px;
+  background-image: url("menu.png");
+  background-position: center 1px;
+  background-size: 16px 16px;
+}
+
+#custom-apple:hover,
+#network:hover,
+#custom-search:hover,
+#custom-controlcenter:hover,
+#custom-chevron:hover,
+#custom-logout:hover,
+#language:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover {
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+#custom-apple:active,
+#network:active,
+#custom-search:active,
+#custom-controlcenter:active,
+#custom-chevron:active,
+#custom-logout:active,
+#language:active,
+#pulseaudio:active,
+#battery:active,
+#clock:active,
+#workspaces button:active,
+#taskbar button.active:active {
+  background-color: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.40);
+}
+
+#workspaces {
+  margin: 0 2px;
+}
+#workspaces button {
+  min-width: 0;
+  padding: 0 7px;
+  margin: 2px 1px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background-color: transparent;
+  background-image: none;
+  color: @fg-dim;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+#workspaces button:hover {
+  background-color: transparent;
+  background-image: none;
+  color: @fg;
+}
+#workspaces button.active,
+#workspaces button.focused {
+  background-color: @hover;
+  border: 1px solid @hover-border;
+  color: @fg;
+}
+#workspaces button.urgent {
+  color: #ff453a;
+}
+
+#taskbar {
+  margin: 0;
+  padding: 0;
+}
+#taskbar button,
+#taskbar button label {
+  font-size: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+#taskbar button image {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+#taskbar button.active {
+  margin: 2px 1px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+#taskbar button.active label {
+  font-size: 13px;
+  font-weight: 800;
+  color: @fg;
+}
+#taskbar button.active:hover {
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+#custom-chevron {
+  font-size: 15px;
+  padding: 0 7px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+  color: @fg-dim;
+}
+#network.disabled {
+  opacity: 0.45;
+}
+
+#battery.warning:not(.charging)  { color: #ffd60a; }
+#battery.critical:not(.charging) { color: #ff453a; }
+#battery.charging                { color: #30d158; }
+
+#clock {
+  padding: 1px 11px 0 13px;
+}
+
+#pill {
+  margin: 2px 4px;
+  padding: 0 4px;
+  border: 1px solid @hover-border;
+  border-radius: 12px;
+  background-color: @hover;
+}
+#pill #custom-chevron,
+#pill #custom-logout,
+#pill #language,
+#pill #tray {
+  margin: 0;
+  padding: 0 6px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+}
+#pill #custom-chevron:hover,
+#pill #custom-logout:hover,
+#pill #language:hover {
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+#pill #custom-chevron:active,
+#pill #custom-logout:active,
+#pill #language:active {
+  border: none;
+  background-color: rgba(255, 255, 255, 0.36);
+}
+
+/* lshell-animations:start */
+/* lshell-style:pulse */
+#custom-apple, #network, #custom-search, #custom-controlcenter, #pulseaudio, #battery, #clock, #pill #custom-chevron, #pill #custom-logout, #pill #language, #workspaces button, #taskbar button.active {
+  transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#custom-apple:hover, #network:hover, #custom-search:hover, #custom-controlcenter:hover, #pulseaudio:hover, #battery:hover, #clock:hover, #pill #custom-chevron:hover, #pill #custom-logout:hover, #pill #language:hover, #workspaces button:hover, #taskbar button.active:hover {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+#workspaces button:hover {
+  background-image: none;
+}
+#workspaces button.active:hover, #workspaces button.focused:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+@keyframes lshell-pulse { from { opacity: 1; } to { opacity: 0.35; } }
+#workspaces button:hover { animation: lshell-pulse 600ms ease-in-out infinite alternate; }
+
+#workspaces button.active, #workspaces button.focused {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+@keyframes lshell-charge { from { color: #30d158; } to { color: #9dffc0; } }
+#battery.charging { animation: lshell-charge 1.6s ease-in-out infinite alternate; }
+@keyframes lshell-alert { from { color: #ffffff; } to { color: #ff453a; } }
+#battery.critical:not(.charging), #workspaces button.urgent { animation: lshell-alert 0.8s ease-in-out infinite alternate; }
+/* lshell-animations:end */
+
+#custom-apple, #network, #custom-search, #custom-controlcenter, #pulseaudio, #battery, #clock, #taskbar button.active, #pill #custom-chevron, #pill #custom-logout, #pill #language {
+  transition: background-color 180ms ease;
+}
+#custom-apple:hover, #network:hover, #custom-search:hover, #custom-controlcenter:hover, #pulseaudio:hover, #clock:hover, #taskbar button.active:hover, #pill #custom-chevron:hover, #pill #custom-logout:hover, #pill #language:hover, #battery:not(.charging):not(.critical):hover {
+  animation: none;
+}
+#custom-apple:hover, #network:hover, #custom-search:hover, #custom-controlcenter:hover, #pulseaudio:hover, #battery:hover, #clock:hover, #taskbar button.active:hover, #pill #custom-chevron:hover, #pill #custom-logout:hover, #pill #language:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+#pill #custom-chevron:hover, #pill #custom-logout:hover, #pill #language:hover, #pill #custom-chevron:active, #pill #custom-logout:active, #pill #language:active {
+  border: none;
+}
+#pill #custom-chevron:active, #pill #custom-logout:active, #pill #language:active, #custom-apple:active, #network:active, #custom-search:active, #custom-controlcenter:active, #pulseaudio:active, #battery:active, #clock:active, #taskbar button.active:active {
+  background-color: rgba(255, 255, 255, 0.32);
+}

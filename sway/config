@@ -13,7 +13,6 @@ input type:touchpad {
 
 bindgesture swipe:3:right workspace prev
 bindgesture swipe:3:left workspace next
-bindgesture swipe:4:down exec rofi -show window
 
 bindsym $mod+Return exec $term
 bindsym $mod+n exec dolphin
@@ -29,7 +28,6 @@ exec_always --no-startup-id pkill swayrd; swayrd
 bindsym Mod1+Tab exec swayr switch-to-urgent-or-lru-window
 bindsym --release Alt_L exec swayr nop
 bindsym $mod+Tab exec rofi -show window
-bindsym $mod+Shift+d exec rofi -show run
 
 exec_always wl-paste --type text --watch cliphist store
 exec_always wl-paste --type image --watch cliphist store
@@ -160,11 +158,6 @@ for_window [class=".*"] border pixel 1
 for_window [app_id="aboutpc"] floating enable, border none, blur enable, corner_radius 18, shadows disable
 titlebar_border_thickness 0
 titlebar_padding 0
-
-shadows disable
-layer_effects "rofi" blur enable; blur_ignore_transparent enable; corner_radius 17; shadows disable
-layer_effects "swaync-control-center" blur enable; blur_ignore_transparent enable; corner_radius 22; shadows disable
-layer_effects "swaync-notification-window" blur enable; blur_ignore_transparent enable; corner_radius 16; shadows disable
 
 for_window [app_id="python_popup"] floating enable, resize set 800 500, move position center
 layer_effects "controlcenter" "blur enable; blur_ignore_transparent enable; corner_radius 20; shadows enable"

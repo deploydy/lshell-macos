@@ -62,7 +62,7 @@ except (ValueError, ImportError):
     LS = None
 
 
-WIFI_POPUP = "kitty --class='python_popup' python3 ~/.config/wifi.py"
+WIFI_POPUP = "python3 ~/.config/lshell.py --page wifi"
 BT_POPUP = "blueman-manager"
 SOUND_POPUP = "pavucontrol"
 

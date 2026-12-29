@@ -2,10 +2,12 @@
 * **macOS-style SwayFX dotfiles with custom Waybar, Kitty, and Python-based Spotlight & shell utilities**
 
 ## Preview
-
+<img width="1919" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/3cf523b1-4137-40ff-8c87-7b0bdec3d3f3" />
+<img width="1922" height="1080" alt="изображение" src="https://github.com/user-attachments/assets/fa8e2640-5705-492b-8d1a-ddb2f4482a88" />
 
 ## Wallpapers
-
+<img width="5120" height="3328" alt="luke-hales-BLkm-JJ_uoU-unsplash" src="https://github.com/user-attachments/assets/2bda580f-5720-496d-9e2c-f43cc508dc5e" />
+<img width="8400" height="5600" alt="hassaan-here-IL6u91RSndg-unsplash" src="https://github.com/user-attachments/assets/57ff5da5-566c-4834-80e6-d9f999302990" />
 
 
 

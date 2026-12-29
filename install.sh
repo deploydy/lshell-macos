@@ -337,6 +337,7 @@ remove_packages() {
             progress=0; local next=()
             for p in "${left[@]}"; do
                 pacman -Qq "$p" >/dev/null 2>&1 || continue
+                [ "$p" != networkmanager ] || continue
                 if sudo pacman -Rns --noconfirm "$p"; then
                     progress=1
                 else
@@ -457,6 +458,30 @@ do_update() {
     do_update_system
 }
 
+PW_COPY=""
+
+# пароли это данные пользователя: перед удалением сохраняем копию в домашней папке
+save_passwords() {
+    local data="${XDG_DATA_HOME:-$HOME/.local/share}/lshell" name dst
+    for name in passwords.json passwords.vault; do
+        [ -f "$data/$name" ] || continue
+        dst="$HOME/lshell-$(date +%Y%m%d-%H%M%S)-$name"
+        (umask 077; cp "$data/$name" "$dst") || die "Could not save a copy of your passwords"
+        PW_COPY="$dst"
+        warn "Passwords saved to $dst"
+    done
+}
+
+# то, что LSHELL создаёт сам во время работы и чего нет в манифесте
+purge_user_files() {
+    local cache="${XDG_CACHE_HOME:-$HOME/.cache}" data="${XDG_DATA_HOME:-$HOME/.local/share}"
+    pkill -u "$(id -u)" -f '\.config/(lshell|spotlight|waybar/(controlcenter|applemenu|aboutpc))\.py' 2>/dev/null || true
+    rm -rf -- "$CONFIG_DIR/lshell" "$data/lshell" "$cache/macos-cc-art" "$CONFIG_DIR/waybar/__pycache__"
+    rm -f -- "$cache"/macos-{aboutpc,applemenu,controlcenter}.log "$cache/macos-controlcenter-state.json" \
+        "$CONFIG_DIR/waybar/config.bak" "$CONFIG_DIR/waybar/style.css.bak"
+    rmdir "$CONFIG_DIR/waybar" 2>/dev/null || true
+}
+
 do_uninstall() {
     section "Uninstalling LSHELL"
     is_installed || { warn "LSHELL not found (no install manifest)."; return 0; }
@@ -479,10 +504,12 @@ do_uninstall() {
         done < "$MANIFEST"
         return 0
     }
+    save_passwords
     run_step "Removing configs and restoring backup" _remove_configs
 
     remove_packages
 
+    purge_user_files
     rm -rf "$STATE_DIR"
     ok "Support files removed"
 
@@ -737,6 +764,9 @@ done_screen() {
     put 12 0 $'\033[38;5;245m'"$LOG"
     if [ "$1" != 2 ] && [ ! -f "$CONFIG_DIR/spotlight.py" ]; then
         put 14 0 $'\033[38;5;221m▲  spotlight.py ✘  →  '"$L_UPDATE"
+    fi
+    if [ "$1" = 2 ] && [ -n "$PW_COPY" ]; then
+        put 14 0 $'\033[38;5;221m▲  '"$PW_COPY"
     fi
     put 24 0 $'\033[38;5;115mEnter\033[38;5;242m '"$L_QUIT"
 }

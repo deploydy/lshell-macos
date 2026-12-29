@@ -1444,6 +1444,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
     decoration { box-shadow: none; border: none; background: transparent; }
     .glass { background: {bg}; border-radius: 16px; border: 1px solid {shine}; }
     .glass.fx { border-radius: 0; border: none; }
+    decoration { border: none; border-radius: 0; box-shadow: none; }
     .side { background: linear-gradient(160deg, {side}, transparent); padding: 12px; margin: 8px; border-radius: 14px; border: 1px solid {line}; box-shadow: inset 0 1px {shine}, 0 4px 14px alpha(black, 0.18); }
     label { color: {text}; } .dim { color: {dim}; font-size: 11px; } .title { font-size: 15px; font-weight: bold; }
     .card { background: {card}; border-radius: 14px; border: 1px solid {line}; box-shadow: inset 0 1px {shine}; }
@@ -1632,10 +1633,6 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
                 rules = "floating enable, resize set width 720 px height 520 px, move position center, border none, blur enable, shadows enable, corner_radius 16"
                 subprocess.run(["swaymsg", f"[pid={os.getpid()}] {rules}, opacity 1"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                radius = subprocess.run(["swaymsg", f"[pid={os.getpid()}] corner_radius 16"],
-                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                if radius.returncode == 0:
-                    self.panel.get_style_context().add_class("fx")
             return False
 
         def fade_in(self):
@@ -2010,10 +2007,8 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
             main = box(True, 0, children=[head])
             main.pack_start(self.stack, True, True, 0)
             root = self.panel = box(spacing=0, cls="glass", children=[side])
-            if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
-                version = subprocess.run(["swaymsg", "-t", "get_version"], capture_output=True, text=True).stdout
-                if "swayfx" in version.lower():
-                    root.get_style_context().add_class("fx")
+            if os.environ.get("SWAYSOCK"):  # углы режет только Sway
+                root.get_style_context().add_class("fx")
             root.pack_start(main, True, True, 0)
 
             self.message = label("", "toast")

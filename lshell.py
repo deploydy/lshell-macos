@@ -1487,11 +1487,14 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
 
 
     def svg_image(body, size):
+        display = Gdk.Display.get_default()
+        scale = max([2] + [display.get_monitor(i).get_scale_factor() for i in range(display.get_n_monitors())])
+        px = size * scale
         loader = GdkPixbuf.PixbufLoader()
-        loader.set_size(size, size)
-        loader.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="{size}" height="{size}">{body}</svg>'.encode())
+        loader.set_size(px, px)
+        loader.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="{px}" height="{px}">{body}</svg>'.encode())
         loader.close()
-        return Gtk.Image.new_from_pixbuf(loader.get_pixbuf())
+        return Gtk.Image.new_from_surface(Gdk.cairo_surface_create_from_pixbuf(loader.get_pixbuf(), scale, None))
 
 
     def icon(key):
@@ -1705,8 +1708,8 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
         def set_avatar_color(self, color):
             avatar_color[0] = color
             for c, image in self.swatches.items():
-                image.set_from_pixbuf(svg_image(swatch(c, c == color), 22).get_pixbuf())
-            self.avatar_image.set_from_pixbuf(avatar(40).get_pixbuf())
+                image.set_from_surface(svg_image(swatch(c, c == color), 22).get_property("surface"))
+            self.avatar_image.set_from_surface(avatar(40).get_property("surface"))
             try:
                 avatar_file.parent.mkdir(parents=True, exist_ok=True)
                 avatar_file.write_text(color + "\n")

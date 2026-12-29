@@ -1443,6 +1443,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
     window { background: transparent; color: {text}; }
     decoration { box-shadow: none; border: none; background: transparent; }
     .glass { background: {bg}; border-radius: 16px; border: 1px solid {shine}; }
+    .glass.fx { border-radius: 0; border: none; }
     .side { background: linear-gradient(160deg, {side}, transparent); padding: 12px; margin: 8px; border-radius: 14px; border: 1px solid {line}; box-shadow: inset 0 1px {shine}, 0 4px 14px alpha(black, 0.18); }
     label { color: {text}; } .dim { color: {dim}; font-size: 11px; } .title { font-size: 15px; font-weight: bold; }
     .card { background: {card}; border-radius: 14px; border: 1px solid {line}; box-shadow: inset 0 1px {shine}; }

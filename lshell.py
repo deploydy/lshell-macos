@@ -1442,8 +1442,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
     * { font-family: Inter, "SF Pro Text", Cantarell, sans-serif; font-size: 13px; outline-width: 0; text-shadow: none; -gtk-icon-shadow: none; }
     window { background: transparent; color: {text}; }
     decoration { box-shadow: none; border: none; background: transparent; }
-    .glass { background: {bg}; border-radius: 16px; border: 1px solid {shine}; }
-    .glass.fx { border-radius: 0; border: none; }
+    .glass { background: {bg}; border-radius: 18px; border: 1px solid rgba(255,255,255,0.30); }
     decoration { border: none; border-radius: 0; box-shadow: none; }
     .side { background: linear-gradient(160deg, {side}, transparent); padding: 12px; margin: 8px; border-radius: 14px; border: 1px solid {line}; box-shadow: inset 0 1px {shine}, 0 4px 14px alpha(black, 0.18); }
     label { color: {text}; } .dim { color: {dim}; font-size: 11px; } .title { font-size: 15px; font-weight: bold; }
@@ -1630,7 +1629,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
 
         def glass(self):
             if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
-                rules = "floating enable, resize set width 720 px height 520 px, move position center, border pixel 1, blur enable, shadows enable, corner_radius 16"
+                rules = "floating enable, resize set width 720 px height 520 px, move position center, border none, blur enable, shadows disable, corner_radius 18"
                 subprocess.run(["swaymsg", f"[pid={os.getpid()}] {rules}, opacity 1"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             return False
@@ -1644,6 +1643,8 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
             css = CSS
             for key, value in THEMES[name].items():
                 css = css.replace("{%s}" % key, value)
+            if name == "light":
+                css = css.replace("rgba(255,255,255,0.30)", "rgba(255,255,255,0.85)")
             self.provider.load_from_data(css.encode())
             self.theme = name
 
@@ -2007,8 +2008,6 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
             main = box(True, 0, children=[head])
             main.pack_start(self.stack, True, True, 0)
             root = self.panel = box(spacing=0, cls="glass", children=[side])
-            if os.environ.get("SWAYSOCK"):  # рамку и углы рисует Sway
-                root.get_style_context().add_class("fx")
             root.pack_start(main, True, True, 0)
 
             self.message = label("", "toast")
@@ -2312,7 +2311,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
     GLib.set_prgname("lshell-settings")
     if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
         rule = (f"for_window [pid={os.getpid()}] floating enable, resize set width 720 px height 520 px, "
-                "move position center, border pixel 1, blur enable, shadows enable, corner_radius 16, opacity 0")
+                "move position center, border none, blur enable, shadows disable, corner_radius 18, opacity 0")
         subprocess.run(["swaymsg", rule], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     Settings(core, cfg, sway, args).show_all()
     Gtk.main()

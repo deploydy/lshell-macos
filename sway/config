@@ -121,7 +121,6 @@ bindsym $mod+Shift+n exec swaync-client -t -sw
 
 exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=secrets,pkcs11
 exec xhost +
-exec_always xwaylandvideobridge
 
 for_window [title="Picture-in-Picture"] sticky enable
 

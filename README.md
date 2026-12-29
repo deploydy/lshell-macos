@@ -1,5 +1,5 @@
 # lshell-macos
-macOS-style SwayFX dotfiles with custom Waybar, Kitty, and Python-based Spotlight & shell utilities.
+* **macOS-style SwayFX dotfiles with custom Waybar, Kitty, and Python-based Spotlight & shell utilities**
 
 ## Preview
 

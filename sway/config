@@ -132,6 +132,9 @@ blur_radius 7
 blur_brightness 1
 corner_radius 5
 default_dim_inactive 0.15
+shadow_blur_radius 14
+shadow_color #00000038
+shadow_offset 0 4
 
 exec_always "sleep 0.5 && waypaper --restore"
 exec_always "pkill -x waybar; waybar > /dev/null 2>&1 &"
@@ -164,4 +167,4 @@ animation_duration_ms 250
 
 exec_always autotiling
 
-for_window [title="^lshell$"] corner_radius 16
+for_window [title="^lshell$"] corner_radius 18

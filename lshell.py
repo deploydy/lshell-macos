@@ -1630,7 +1630,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
 
         def glass(self):
             if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
-                rules = "floating enable, resize set width 720 px height 520 px, move position center, border none, blur enable, shadows enable, corner_radius 16"
+                rules = "floating enable, resize set width 720 px height 520 px, move position center, border pixel 1, blur enable, shadows enable, corner_radius 16"
                 subprocess.run(["swaymsg", f"[pid={os.getpid()}] {rules}, opacity 1"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             return False
@@ -2007,7 +2007,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
             main = box(True, 0, children=[head])
             main.pack_start(self.stack, True, True, 0)
             root = self.panel = box(spacing=0, cls="glass", children=[side])
-            if os.environ.get("SWAYSOCK"):  # углы режет только Sway
+            if os.environ.get("SWAYSOCK"):  # рамку и углы рисует Sway
                 root.get_style_context().add_class("fx")
             root.pack_start(main, True, True, 0)
 
@@ -2312,7 +2312,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
     GLib.set_prgname("lshell-settings")
     if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
         rule = (f"for_window [pid={os.getpid()}] floating enable, resize set width 720 px height 520 px, "
-                "move position center, border none, blur enable, shadows enable, corner_radius 16, opacity 0")
+                "move position center, border pixel 1, blur enable, shadows enable, corner_radius 16, opacity 0")
         subprocess.run(["swaymsg", rule], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     Settings(core, cfg, sway, args).show_all()
     Gtk.main()

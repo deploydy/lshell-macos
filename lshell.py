@@ -1632,6 +1632,10 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
                 rules = "floating enable, resize set width 720 px height 520 px, move position center, border none, blur enable, shadows enable, corner_radius 16"
                 subprocess.run(["swaymsg", f"[pid={os.getpid()}] {rules}, opacity 1"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                radius = subprocess.run(["swaymsg", f"[pid={os.getpid()}] corner_radius 16"],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                if radius.returncode == 0:
+                    self.panel.get_style_context().add_class("fx")
             return False
 
         def fade_in(self):
@@ -2005,7 +2009,7 @@ def run_gui(core, cfg: Path, sway: Path | None, args) -> int:
             head.set_border_width(10)
             main = box(True, 0, children=[head])
             main.pack_start(self.stack, True, True, 0)
-            root = box(spacing=0, cls="glass", children=[side])
+            root = self.panel = box(spacing=0, cls="glass", children=[side])
             if os.environ.get("SWAYSOCK") and shutil.which("swaymsg"):
                 version = subprocess.run(["swaymsg", "-t", "get_version"], capture_output=True, text=True).stdout
                 if "swayfx" in version.lower():

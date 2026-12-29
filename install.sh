@@ -141,7 +141,15 @@ preflight() {
     fi
 }
 
-need_yay() { command -v yay >/dev/null || die "yay is not installed. Install it and run this script again."; }
+install_yay() {
+    local dir rc=0
+    sudo pacman -S --needed --noconfirm base-devel git || return 1
+    dir=$(mktemp -d) || return 1
+    { git clone --depth=1 https://aur.archlinux.org/yay-bin.git "$dir/yay-bin" \
+        && (cd "$dir/yay-bin" && makepkg -si --noconfirm); } || rc=1
+    rm -rf "$dir"
+    [ "$rc" = 0 ] && command -v yay >/dev/null
+}
 
 start_sudo() {
     info "Sudo privileges required"
@@ -369,13 +377,15 @@ enable_services() {
 
 do_install() {
     section "Installing LSHELL"
-    need_yay
     start_sudo
 
     record_new_pkgs "${PACMAN_PKGS[@]}" "${AUR_PKGS[@]}" "${AUR_BUILD[@]}"
 
     run_live "Removing rofi" remove_rofi_packages
     run_live "Updating system" sudo pacman -Syu --noconfirm
+    if ! command -v yay >/dev/null; then
+        run_live "Installing yay" install_yay || die "Could not install yay. See $LOG"
+    fi
     run_live "Installing packages (pacman)" sudo pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}"
     run_live "Installing packages (AUR)" install_aur
 
@@ -752,8 +762,8 @@ tui_main() {
     redraw
     tui_sudo
     case "$action" in
-        0) need_yay
-           TOTAL_STEPS=$((7 + ${#AUR_BUILD[@]}))
+        0) TOTAL_STEPS=$((7 + ${#AUR_BUILD[@]}))
+           command -v yay >/dev/null || TOTAL_STEPS=$((TOTAL_STEPS + 1))
            [ -f "$CONFIG_DIR/fastfetch/config.jsonc" ] && TOTAL_STEPS=$((TOTAL_STEPS - 1))
            for p in "${AUR_BUILD[@]}"; do pacman -Qq "$p" >/dev/null 2>&1 && TOTAL_STEPS=$((TOTAL_STEPS - 1)); done
            do_install >> "$LOG" ;;

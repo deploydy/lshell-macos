@@ -33,7 +33,6 @@
 | `Mod` + `s` | Config Settings(Passwords, Wi-Fi, Bluetooth | `kitty python3 $HOME/.config/lshell.py` |
 | `Mod` + `Enter` | Open Terminal | `$term (Kitty)` |
 | `Mod` + `d` | App Launcher | `python3 $HOME/.config/spotlight.py` |
-| `Mod` + `c` | Crypto Monitor | `kitty python3 $HOME/.config/cryptosee.py` |
 | `Mod` + `b` | Browser | `firefox` |
 | `Mod` + `n` | File Manager | `dolphin` |
 | `Mod` + `w` | Wallpaper Manager | `waypaper` |
